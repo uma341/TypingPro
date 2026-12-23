@@ -39,12 +39,12 @@ export abstract class Stage<Engine extends GameEngine = GameEngine> {
   readonly scene = new THREE.Scene();
   readonly camera = new THREE.PerspectiveCamera(40, 1, 0.1, 240);
   protected kit = new Kit();
-  protected sun = new THREE.DirectionalLight("#ffffff", 2.35);
-  protected ambient = new THREE.HemisphereLight("#ffffff", "#64748b", 1.55);
-  /** Cool/warm backlit rim light that sculpts vivid silhouettes on 3D characters & objects. */
-  protected rim = new THREE.DirectionalLight("#bae6fd", 1.25);
-  /** Dynamic point light stages position at the hero, blast, cannon, or target. */
-  protected accentLight = new THREE.PointLight("#fde047", 0, 20, 1.4);
+  protected sun = new THREE.DirectionalLight("#ffffff", 1.38);
+  protected ambient = new THREE.HemisphereLight("#ffffff", "#64748b", 0.78);
+  /** Subtle backlit rim light that separates 3D silhouettes without overexposing. */
+  protected rim = new THREE.DirectionalLight("#bae6fd", 0.42);
+  /** Subtle dynamic point light stages position at the hero, blast, cannon, or target. */
+  protected accentLight = new THREE.PointLight("#fde047", 0, 16, 1.6);
   protected baseFov = 40;
   protected wildlife: WildlifeDirector;
   protected quality: QualityPreset = QUALITY_PRESETS.high;
@@ -77,10 +77,10 @@ export abstract class Stage<Engine extends GameEngine = GameEngine> {
     this.wildlife = new WildlifeDirector(this.scene, this.kit);
 
     const particleMaterial = new THREE.MeshStandardMaterial({
-      roughness: 0.2,
-      metalness: 0.15,
+      roughness: 0.35,
+      metalness: 0.1,
       emissive: "#ffffff",
-      emissiveIntensity: 0.65,
+      emissiveIntensity: 0.24,
     });
     this.particles = new THREE.InstancedMesh(
       this.kit.geometry("particle", () => new THREE.OctahedronGeometry(1, 0)),
@@ -98,10 +98,10 @@ export abstract class Stage<Engine extends GameEngine = GameEngine> {
       return new THREE.ShapeGeometry(shape, 4);
     });
     const leafMat = new THREE.MeshStandardMaterial({
-      roughness: 0.55,
+      roughness: 0.65,
       side: THREE.DoubleSide,
       emissive: "#ffffff",
-      emissiveIntensity: 0.12,
+      emissiveIntensity: 0.04,
     });
     this.leaves = new THREE.InstancedMesh(leafGeo, leafMat, MAX_LEAVES);
     this.leaves.count = 0;
@@ -405,12 +405,12 @@ export abstract class Stage<Engine extends GameEngine = GameEngine> {
     );
     const water = this.kit.mesh(parent, geometry, color, at, {
       opacity,
-      glow: 0.16,
+      glow: 0.06,
       shiny: true,
       smooth: true,
-      clearcoat: 1,
-      rough: 0.08,
-      metal: 0.18,
+      clearcoat: 0.85,
+      rough: 0.14,
+      metal: 0.12,
       tex: "water",
       repeat: 6,
     });

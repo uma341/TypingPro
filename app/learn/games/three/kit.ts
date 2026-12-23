@@ -310,13 +310,13 @@ export class Kit {
           map: maps?.map ?? null,
           bumpMap: maps?.bump ?? null,
           bumpScale: maps ? 0.08 : 0,
-          roughness: rough ?? 0.14,
-          metalness: metal ?? 0.16,
-          clearcoat: clearcoat ?? 0.9,
-          clearcoatRoughness: 0.08,
-          envMapIntensity: 1.45,
+          roughness: rough ?? 0.18,
+          metalness: metal ?? 0.14,
+          clearcoat: clearcoat ?? 0.78,
+          clearcoatRoughness: 0.12,
+          envMapIntensity: 0.75,
           emissive: color,
-          emissiveIntensity: glow,
+          emissiveIntensity: glow * 0.65,
           flatShading: false,
           transparent: opacity < 1,
           depthWrite: opacity === 1,
@@ -328,11 +328,11 @@ export class Kit {
           map: maps?.map ?? null,
           bumpMap: maps?.bump ?? null,
           bumpScale: maps ? 0.12 : 0,
-          roughness: rough ?? (smooth ? 0.54 : 0.74),
-          metalness: metal ?? 0.07,
-          envMapIntensity: 0.82,
+          roughness: rough ?? (smooth ? 0.58 : 0.78),
+          metalness: metal ?? 0.05,
+          envMapIntensity: 0.32,
           emissive: color,
-          emissiveIntensity: glow,
+          emissiveIntensity: glow * 0.65,
           flatShading: !smooth && !maps,
           transparent: opacity < 1,
           depthWrite: opacity === 1,
@@ -374,9 +374,9 @@ export class Kit {
     return mesh;
   }
 
-  /** Soft atmospheric glow halo (no shadow, additive-soft luminance). */
-  halo(parent: THREE.Object3D, size: number | Vec, color: string, at: Vec, opacity = 0.2) {
-    const mesh = this.ball(parent, size, color, at, { glow: 1.15, opacity, smooth: true });
+  /** Subtle soft atmospheric halo (no glare or haze). */
+  halo(parent: THREE.Object3D, size: number | Vec, color: string, at: Vec, opacity = 0.08) {
+    const mesh = this.ball(parent, size, color, at, { glow: 0.5, opacity: Math.min(opacity, 0.09), smooth: true });
     mesh.castShadow = mesh.receiveShadow = false;
     return mesh;
   }
@@ -420,7 +420,7 @@ export class Kit {
       const result = new THREE.ExtrudeGeometry(shape, { depth: 0.3, bevelEnabled: true, bevelSize: 0.08, bevelThickness: 0.08, bevelSegments: 2 });
       return result.center();
     });
-    const mesh = this.mesh(parent, geometry, color, at, { glow: 0.42, shiny: true, metal: 0.32, clearcoat: 1, ...look });
+    const mesh = this.mesh(parent, geometry, color, at, { glow: 0.22, shiny: true, metal: 0.28, clearcoat: 0.8, ...look });
     mesh.scale.setScalar(size);
     return mesh;
   }
@@ -448,8 +448,8 @@ export class Kit {
   coin(parent: THREE.Object3D, size: number, at: Vec) {
     const group = new THREE.Group();
     group.position.set(...at);
-    const outer = this.tube(group, 1, 1, 0.26, "#f59e0b", [0, 0, 0], { glow: 0.3, shiny: true, metal: 0.65 }, 24);
-    const inner = this.tube(group, 0.72, 0.72, 0.32, "#fde047", [0, 0, 0], { glow: 0.55, shiny: true, metal: 0.55 }, 24);
+    const outer = this.tube(group, 1, 1, 0.26, "#f59e0b", [0, 0, 0], { glow: 0.14, shiny: true, metal: 0.55 }, 24);
+    const inner = this.tube(group, 0.72, 0.72, 0.32, "#fde047", [0, 0, 0], { glow: 0.22, shiny: true, metal: 0.45 }, 24);
     outer.rotation.x = inner.rotation.x = Math.PI / 2;
     group.scale.setScalar(size);
     parent.add(group);
@@ -474,7 +474,7 @@ export class Kit {
     const group = new THREE.Group();
     group.position.set(...at);
     for (const [x, y, r] of [[0, 0, 1], [-1, -0.2, 0.75], [1.05, -0.2, 0.8], [0.4, 0.45, 0.75], [-1.7, -0.4, 0.45], [1.8, -0.4, 0.5]]) {
-      this.ball(group, [r, r * 0.8, r * 0.8], color, [x, y, 0], { glow: 0.26, smooth: true, rough: 0.85 }).castShadow = false;
+      this.ball(group, [r, r * 0.8, r * 0.8], color, [x, y, 0], { glow: 0.08, smooth: true, rough: 0.9 }).castShadow = false;
     }
     group.scale.setScalar(size);
     parent.add(group);

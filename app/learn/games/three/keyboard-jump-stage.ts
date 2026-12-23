@@ -49,21 +49,21 @@ export class KeyboardJumpStage extends Stage<KeyboardJump> {
     this.drops = [];
     this.ribbons = [];
     this.stars = null;
-    this.scene.fog = new THREE.Fog(world.sky[world.sky.length - 1], 24, 68);
+    this.scene.fog = new THREE.Fog(world.sky[world.sky.length - 1], 62, 175);
     this.sun.color.set(world.night ? "#c4b5fd" : "#fff7e0");
-    this.sun.intensity = world.night ? 1.85 : 2.55;
-    this.ambient.intensity = world.night ? 1.55 : 1.9;
+    this.sun.intensity = world.night ? 1.05 : 1.4;
+    this.ambient.intensity = world.night ? 0.62 : 0.8;
     this.rim.color.set(world.night ? "#38bdf8" : "#fde68a");
-    this.rim.intensity = 1.35;
+    this.rim.intensity = 0.45;
 
     // Animated rippling 3D water lake below!
     this.water = this.waterGrid(scenery, world.water, 90, 38, [0, -7, -6], 0.88);
 
-    // Sun or Moon with halo
-    const orb = kit.ball(scenery, 2.5, world.light, [10.5, 8.6, -38], { glow: 1, smooth: true });
+    // Sun or Moon with subtle soft halo
+    const orb = kit.ball(scenery, 2.5, world.light, [10.5, 8.6, -38], { glow: 0.75, smooth: true });
     orb.castShadow = false;
     (orb.material as THREE.MeshStandardMaterial).fog = false;
-    kit.halo(scenery, 5.4, world.light, [10.5, 8.6, -38.5], 0.18);
+    kit.halo(scenery, 4.6, world.light, [10.5, 8.6, -38.5], 0.06);
 
     // Towering flanking mountain cliffs & pine ledges scrolling down as you climb!
     for (let i = 0; i < 12; i++) {
@@ -379,7 +379,7 @@ export class KeyboardJumpStage extends Stage<KeyboardJump> {
     });
 
     this.accentLight.color.set(pose.hopping ? "#38bdf8" : "#fde047");
-    this.accentLight.intensity = pose.hopping ? 4.4 : 2.1;
+    this.accentLight.intensity = pose.hopping ? 1.35 : 0.55;
     this.accentLight.position.set(kx, ky + 1.4, 2.8);
 
     this.camera.position.set(kx * 0.12 + Math.sin(clock * 0.25) * 0.45, 1.5 + ky * 0.08, 17.2);

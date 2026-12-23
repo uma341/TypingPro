@@ -42,7 +42,7 @@ function buildProceduralEnv(renderer: THREE.WebGLRenderer): THREE.WebGLRenderTar
   envScene.background = new THREE.Color("#243658");
 
   const panelGeo = new THREE.PlaneGeometry(18, 12);
-  const addPanel = (color: string, pos: [number, number, number], rot: [number, number, number], intensity = 3.6) => {
+  const addPanel = (color: string, pos: [number, number, number], rot: [number, number, number], intensity = 1.1) => {
     const mat = new THREE.MeshBasicMaterial({
       color: new THREE.Color(color).multiplyScalar(intensity),
       side: THREE.DoubleSide,
@@ -53,12 +53,13 @@ function buildProceduralEnv(renderer: THREE.WebGLRenderer): THREE.WebGLRenderTar
     envScene.add(mesh);
   };
 
-  addPanel("#fff7ed", [0, 12, 0], [Math.PI / 2, 0, 0], 3.4);
-  addPanel("#7dd3fc", [-13, 5, 9], [0, Math.PI / 3, 0], 3.0);
-  addPanel("#fde68a", [13, 6, 9], [0, -Math.PI / 3, 0], 2.8);
-  addPanel("#a78bfa", [0, 5, -14], [0, 0, 0], 2.4);
-  addPanel("#34d399", [-10, -4, -10], [0, Math.PI / 4, 0], 1.4);
-  addPanel("#1e293b", [0, -10, 0], [-Math.PI / 2, 0, 0], 1.0);
+  // Balanced soft sky/studio reflections that keep colors rich and never blow out highlights.
+  addPanel("#fff7ed", [0, 12, 0], [Math.PI / 2, 0, 0], 1.15);
+  addPanel("#bae6fd", [-13, 5, 9], [0, Math.PI / 3, 0], 0.95);
+  addPanel("#fde68a", [13, 6, 9], [0, -Math.PI / 3, 0], 0.9);
+  addPanel("#a78bfa", [0, 5, -14], [0, 0, 0], 0.7);
+  addPanel("#34d399", [-10, -4, -10], [0, Math.PI / 4, 0], 0.5);
+  addPanel("#1e293b", [0, -10, 0], [-Math.PI / 2, 0, 0], 0.45);
 
   const rt = pmrem.fromScene(envScene, 0.04);
   panelGeo.dispose();
@@ -95,7 +96,7 @@ export class Display {
     try {
       const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.08;
+      renderer.toneMappingExposure = 0.94;
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.shadowMap.enabled = shadows && this.preset.shadows;
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -110,7 +111,7 @@ export class Display {
         const h = Math.max(host.clientHeight, 240);
         const composer = new EffectComposer(renderer);
         composer.addPass(new RenderPass(this.stage.scene, this.stage.camera));
-        const bloom = new UnrealBloomPass(new THREE.Vector2(w, h), this.preset.bloomStrength || 0.36, 0.55, 0.82);
+        const bloom = new UnrealBloomPass(new THREE.Vector2(w, h), this.preset.bloomStrength || 0.14, 0.32, 0.98);
         composer.addPass(bloom);
         composer.addPass(new OutputPass());
         this.composer = composer;
