@@ -1,0 +1,567 @@
+/* Futuristic Transparent Glass 3D Keyboard for all 7 Typing Games */
+
+.gk-stage {
+  --gk-accent: #38bdf8;
+  --gk-glow: rgba(56, 189, 248, 0.55);
+  --gk-secondary: #a855f7;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px 16px;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background:
+    radial-gradient(ellipse 85% 90% at 50% 0%, color-mix(in srgb, var(--gk-accent) 18%, transparent), transparent 65%),
+    linear-gradient(155deg, rgba(15, 23, 42, 0.86) 0%, rgba(15, 23, 42, 0.72) 55%, rgba(30, 41, 59, 0.82) 100%);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  box-shadow:
+    0 20px 44px rgba(10, 15, 32, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.gk-stage.is-disabled {
+  opacity: 0.72;
+}
+
+/* ---------- Live Typing Readout Bezel ---------- */
+
+.gk-bezel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  padding: 6px 10px;
+  border-radius: 13px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.gk-word-readout {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.gk-bezel-tag {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: rgba(226, 232, 240, 0.82);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.9px;
+  white-space: nowrap;
+}
+
+.gk-word-tokens {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  font-family: ui-monospace, Consolas, Menlo, monospace;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.gk-word-tokens.is-shake {
+  animation: gk-shake 220ms ease;
+}
+
+.gk-tok-done {
+  color: #4ade80;
+  text-shadow: 0 0 12px rgba(74, 222, 128, 0.65);
+}
+
+.gk-tok-cur {
+  display: inline-grid;
+  place-items: center;
+  padding: 1px 6px;
+  margin: 0 2px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--gk-accent) 26%, rgba(255, 255, 255, 0.14));
+  border: 1px solid var(--gk-accent);
+  color: #ffffff;
+  text-shadow: 0 0 14px var(--gk-glow);
+  box-shadow: 0 0 16px var(--gk-glow);
+}
+
+.gk-tok-rest {
+  color: rgba(241, 245, 249, 0.78);
+}
+
+.gk-word-idle {
+  color: rgba(203, 213, 225, 0.7);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.gk-indicators {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.gk-pill {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid transparent;
+  transition: transform 140ms ease, box-shadow 140ms ease;
+}
+
+.gk-pill-ok {
+  background: rgba(34, 197, 94, 0.16);
+  border-color: rgba(74, 222, 128, 0.38);
+  color: #86efac;
+}
+
+.gk-pill-ok.is-pulse {
+  transform: scale(1.1);
+  box-shadow: 0 0 14px rgba(74, 222, 128, 0.65);
+}
+
+.gk-pill-err {
+  background: rgba(239, 68, 68, 0.16);
+  border-color: rgba(248, 113, 113, 0.38);
+  color: #fca5a5;
+}
+
+.gk-pill-err.is-pulse {
+  transform: scale(1.1);
+  box-shadow: 0 0 14px rgba(248, 113, 113, 0.7);
+}
+
+.gk-pill-combo {
+  background: color-mix(in srgb, var(--gk-accent) 20%, rgba(255, 255, 255, 0.08));
+  border-color: var(--gk-accent);
+  color: #ffffff;
+  box-shadow: 0 0 12px var(--gk-glow);
+}
+
+/* ---------- 3D Perspective Translucent Keyboard Deck ---------- */
+
+.gk-perspective {
+  perspective: 1100px;
+  padding: 2px 4px 6px;
+}
+
+.gk-deck {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 12px 14px 14px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.04) 48%, rgba(15, 23, 42, 0.28) 100%);
+  box-shadow:
+    0 12px 0 rgba(15, 23, 42, 0.55),
+    0 18px 34px rgba(0, 0, 0, 0.38),
+    inset 0 1px 1px rgba(255, 255, 255, 0.36),
+    inset 0 -2px 6px rgba(15, 23, 42, 0.32);
+  transform: rotateX(14deg);
+  transform-origin: center top;
+  transform-style: preserve-3d;
+}
+
+.gk-glass-sweep {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    115deg,
+    transparent 18%,
+    rgba(255, 255, 255, 0.14) 36%,
+    rgba(255, 255, 255, 0.03) 48%,
+    transparent 68%
+  );
+  pointer-events: none;
+}
+
+.gk-underglow {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: -6px;
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--gk-secondary), var(--gk-accent), var(--gk-secondary));
+  filter: blur(10px);
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+.gk-row {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+.gk-row-home {
+  padding-left: 14px;
+}
+
+.gk-row-bottom {
+  padding-left: 28px;
+}
+
+/* ---------- Individual 3D Transparent Glass Keycaps ---------- */
+
+.gk-key {
+  position: relative;
+  flex: 0 1 54px;
+  min-width: 32px;
+  height: 46px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 11px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0.09) 55%,
+    rgba(255, 255, 255, 0.04) 100%
+  );
+  color: rgba(248, 250, 252, 0.94);
+  cursor: pointer;
+  overflow: hidden;
+  transform: translateY(0) translateZ(0);
+  box-shadow:
+    0 5px 0 rgba(15, 23, 42, 0.55),
+    0 6px 0 rgba(255, 255, 255, 0.14),
+    0 8px 14px rgba(0, 0, 0, 0.28),
+    inset 0 1px 1px rgba(255, 255, 255, 0.45),
+    inset 0 -3px 6px rgba(15, 23, 42, 0.26);
+  transition:
+    transform 80ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 90ms ease,
+    border-color 140ms ease,
+    background 140ms ease;
+  touch-action: manipulation;
+}
+
+.gk-key:hover {
+  border-color: rgba(255, 255, 255, 0.5);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.29) 0%,
+    rgba(255, 255, 255, 0.14) 60%,
+    rgba(255, 255, 255, 0.07) 100%
+  );
+}
+
+.gk-key-sheen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 48%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0));
+  border-radius: 10px 10px 40% 40%;
+  pointer-events: none;
+}
+
+.gk-key-cap {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  gap: 1px;
+}
+
+.gk-key-label {
+  font-family: ui-monospace, Consolas, Menlo, monospace;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1;
+  text-shadow: 0 1px 4px rgba(15, 23, 42, 0.65);
+}
+
+.gk-key-sub {
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  opacity: 0.8;
+}
+
+.gk-homing-bar {
+  position: absolute;
+  bottom: 5px;
+  width: 12px;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.gk-next-dot {
+  position: absolute;
+  top: 4px;
+  right: 5px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gk-accent);
+  box-shadow: 0 0 8px var(--gk-accent);
+}
+
+/* Wide utility / special / space keys */
+.gk-key-wide {
+  flex: 0 1 78px;
+}
+
+.gk-key-util {
+  border-color: rgba(148, 163, 184, 0.36);
+  background: linear-gradient(180deg, rgba(148, 163, 184, 0.24), rgba(51, 65, 85, 0.22));
+}
+
+.gk-key-special {
+  border-color: color-mix(in srgb, var(--gk-secondary) 75%, #ffffff);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--gk-secondary) 36%, rgba(255, 255, 255, 0.16)),
+    color-mix(in srgb, var(--gk-secondary) 16%, rgba(15, 23, 42, 0.3))
+  );
+  box-shadow:
+    0 5px 0 rgba(15, 23, 42, 0.55),
+    0 0 16px color-mix(in srgb, var(--gk-secondary) 45%, transparent),
+    inset 0 1px 1px rgba(255, 255, 255, 0.45);
+}
+
+.gk-row-space {
+  padding-top: 1px;
+}
+
+.gk-key-space {
+  flex: 0 1 280px;
+  height: 26px;
+  border-radius: 9px;
+  cursor: default;
+}
+
+.gk-space-bar {
+  width: 72px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, var(--gk-accent), transparent);
+  opacity: 0.7;
+}
+
+/* ---------- Live Required / Upcoming / Candidate Highlights ---------- */
+
+.gk-key.is-candidate {
+  border-color: rgba(255, 255, 255, 0.46);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--gk-secondary) 24%, rgba(255, 255, 255, 0.2)),
+    rgba(255, 255, 255, 0.08)
+  );
+}
+
+.gk-key.is-upcoming {
+  border-color: color-mix(in srgb, var(--gk-accent) 62%, #ffffff);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--gk-accent) 22%, rgba(255, 255, 255, 0.2)),
+    color-mix(in srgb, var(--gk-accent) 10%, rgba(15, 23, 42, 0.18))
+  );
+}
+
+.gk-key.is-next {
+  border-color: var(--gk-accent);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--gk-accent) 48%, rgba(255, 255, 255, 0.34)) 0%,
+    color-mix(in srgb, var(--gk-accent) 26%, rgba(15, 23, 42, 0.22)) 100%
+  );
+  color: #ffffff;
+  box-shadow:
+    0 5px 0 rgba(15, 23, 42, 0.6),
+    0 0 22px var(--gk-glow),
+    0 0 8px var(--gk-accent),
+    inset 0 1px 2px rgba(255, 255, 255, 0.72);
+  animation: gk-next-pulse 1.15s ease-in-out infinite;
+}
+
+/* ---------- Physical / Touch 3D Key Depression ---------- */
+
+.gk-key.is-pressed {
+  transform: translateY(4px) scale(0.97);
+  box-shadow:
+    0 1px 0 rgba(15, 23, 42, 0.65),
+    0 2px 6px rgba(0, 0, 0, 0.32),
+    inset 0 2px 6px rgba(0, 0, 0, 0.28);
+}
+
+/* ---------- Correct (Green Glow) & Incorrect (Red Glow) Real-Time Feedback ---------- */
+
+.gk-key.is-correct {
+  border-color: #4ade80 !important;
+  background: linear-gradient(180deg, rgba(74, 222, 128, 0.66) 0%, rgba(22, 163, 74, 0.42) 100%) !important;
+  color: #ffffff !important;
+  box-shadow:
+    0 2px 0 rgba(20, 83, 45, 0.75),
+    0 0 26px rgba(74, 222, 128, 0.92),
+    0 0 10px #4ade80,
+    inset 0 1px 2px rgba(255, 255, 255, 0.82) !important;
+  animation: none !important;
+}
+
+.gk-key.is-wrong {
+  border-color: #f87171 !important;
+  background: linear-gradient(180deg, rgba(248, 113, 113, 0.68) 0%, rgba(220, 38, 38, 0.48) 100%) !important;
+  color: #ffffff !important;
+  box-shadow:
+    0 2px 0 rgba(127, 29, 29, 0.8),
+    0 0 26px rgba(248, 113, 113, 0.92),
+    0 0 10px #ef4444,
+    inset 0 1px 2px rgba(255, 255, 255, 0.72) !important;
+  animation: gk-shake 220ms ease !important;
+}
+
+@keyframes gk-next-pulse {
+  0%,
+  100% {
+    box-shadow:
+      0 5px 0 rgba(15, 23, 42, 0.6),
+      0 0 16px var(--gk-glow),
+      0 0 6px var(--gk-accent),
+      inset 0 1px 2px rgba(255, 255, 255, 0.7);
+  }
+  50% {
+    box-shadow:
+      0 5px 0 rgba(15, 23, 42, 0.6),
+      0 0 28px var(--gk-glow),
+      0 0 12px var(--gk-accent),
+      inset 0 1px 2px rgba(255, 255, 255, 0.85);
+  }
+}
+
+@keyframes gk-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  75% {
+    transform: translateX(4px);
+  }
+}
+
+/* ---------- Responsive Adaptation ---------- */
+
+@media (max-width: 900px) {
+  .gk-stage {
+    padding: 10px 10px 12px;
+  }
+
+  .gk-deck {
+    gap: 5px;
+    padding: 10px 8px 12px;
+    transform: rotateX(8deg);
+  }
+
+  .gk-row {
+    gap: 4px;
+  }
+
+  .gk-row-home {
+    padding-left: 8px;
+  }
+
+  .gk-row-bottom {
+    padding-left: 16px;
+  }
+
+  .gk-key {
+    flex: 1 1 0;
+    min-width: 24px;
+    height: 42px;
+    border-radius: 9px;
+  }
+
+  .gk-key-wide {
+    flex: 1.4 1 0;
+  }
+
+  .gk-key-label {
+    font-size: 14px;
+  }
+
+  .gk-key-space {
+    height: 20px;
+  }
+}
+
+@media (max-width: 560px) {
+  .gk-bezel {
+    padding: 5px 8px;
+  }
+
+  .gk-bezel-tag {
+    display: none;
+  }
+
+  .gk-word-tokens {
+    font-size: 15px;
+  }
+
+  .gk-deck {
+    transform: none;
+    padding: 8px 5px 10px;
+  }
+
+  .gk-row {
+    gap: 3px;
+  }
+
+  .gk-row-home {
+    padding-left: 4px;
+  }
+
+  .gk-row-bottom {
+    padding-left: 8px;
+  }
+
+  .gk-key {
+    min-width: 20px;
+    height: 38px;
+    border-radius: 7px;
+  }
+
+  .gk-key-label {
+    font-size: 13px;
+  }
+
+  .gk-key-sub {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gk-key,
+  .gk-key.is-next,
+  .gk-key.is-wrong,
+  .gk-word-tokens.is-shake {
+    animation: none !important;
+    transition: none !important;
+  }
+}
