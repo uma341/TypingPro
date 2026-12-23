@@ -26,9 +26,10 @@ export class TossStage extends Stage<TypeToss> {
     this.camera.fov = 45;
     this.baseFov = 45;
     this.sun.position.set(-6, 17, 16);
-    this.ambient.intensity = 1.9;
+    this.sun.intensity = 1.35;
+    this.ambient.intensity = 0.85;
     this.rim.color.set("#22d3ee");
-    this.rim.intensity = 1.4;
+    this.rim.intensity = 0.45;
     this.targetRing = this.kit.ring(this.scene, 1.05, 0.075, "#22d3ee", [0, 0, 0], { glow: 1, opacity: 0.9 });
     this.targetRing.visible = false;
   }
@@ -45,7 +46,7 @@ export class TossStage extends Stage<TypeToss> {
     this.flags = [];
     this.gears = [];
     this.ferrisWheel = null;
-    this.scene.fog = new THREE.Fog(booth.sky[booth.sky.length - 1], 24, 60);
+    this.scene.fog = new THREE.Fog(booth.sky[booth.sky.length - 1], 65, 180);
 
     // Spinning glowing 3D carnival Ferris wheel rising above the booth (ZERO red!)
     const wheel = new THREE.Group();
@@ -244,9 +245,9 @@ export class TossStage extends Stage<TypeToss> {
       this.targetRing.scale.setScalar(1 + Math.sin(clock * 7) * 0.08);
     }
 
-    // Dynamic turquoise/violet cannon launch accent light
+    // Subtle turquoise/violet cannon launch accent light
     this.accentLight.color.set(engine.launcherRecoil > 0.2 ? "#22d3ee" : "#a855f7");
-    this.accentLight.intensity = 2.0 + engine.launcherRecoil * 4.5;
+    this.accentLight.intensity = 0.55 + engine.launcherRecoil * 1.4;
     this.accentLight.position.set(((engine.launcherX - engine.view.w / 2) / UNIT) * 0.82, -1.6, 5.2);
 
     // Chasing carnival marquee lights!

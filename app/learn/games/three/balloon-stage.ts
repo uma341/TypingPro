@@ -32,15 +32,16 @@ export class BalloonStage extends Stage<LetterBalloons> {
     this.clouds = [];
     this.twinkles = [];
     this.windmillBlades = null;
-    this.scene.fog = new THREE.Fog(land.sky[1], 30, 75);
+    this.scene.fog = new THREE.Fog(land.sky[1], 72, 200);
     this.sun.color.set(land.stars ? "#c7d2fe" : "#fffbeb");
-    this.sun.intensity = land.stars ? 1.95 : 2.55;
+    this.sun.intensity = land.stars ? 1.0 : 1.4;
+    this.ambient.intensity = land.stars ? 0.65 : 0.82;
     this.rim.color.set(land.stars ? "#a5b4fc" : "#fef08a");
-    this.rim.intensity = 1.25;
-    const sun = kit.ball(scenery, 2.4, land.sun, [15, 10, -44], { glow: 1, smooth: true });
+    this.rim.intensity = 0.4;
+    const sun = kit.ball(scenery, 2.4, land.sun, [15, 10, -44], { glow: 0.75, smooth: true });
     sun.castShadow = false;
     (sun.material as THREE.MeshStandardMaterial).fog = false;
-    kit.halo(scenery, 5.2, land.sun, [15, 10, -44.5], 0.18);
+    kit.halo(scenery, 4.4, land.sun, [15, 10, -44.5], 0.06);
 
     // Charming animated 3D meadow windmill in the background hills
     const mill = new THREE.Group();
@@ -224,7 +225,7 @@ export class BalloonStage extends Stage<LetterBalloons> {
       this.targetHalo.rotation.z = clock * 2.5;
       this.targetHalo.scale.setScalar(1.08 + Math.sin(clock * 7) * 0.08);
       this.accentLight.color.set(engine.target.color);
-      this.accentLight.intensity = 2.6;
+      this.accentLight.intensity = 0.85;
       this.accentLight.position.set(hx, hy, 2.5);
     } else {
       this.accentLight.intensity = 0;

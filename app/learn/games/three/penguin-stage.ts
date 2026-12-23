@@ -43,11 +43,12 @@ export class PenguinStage extends Stage<PenguinTrek> {
     const { kit } = this;
     this.scrolling = [];
     this.ribbons = [];
-    this.scene.fog = new THREE.Fog(area.sky[1], area.storm ? 18 : 28, area.storm ? 48 : 72);
+    this.scene.fog = new THREE.Fog(area.sky[1], area.storm ? 46 : 68, area.storm ? 130 : 190);
     this.sun.color.set(area.aurora ? "#c7d2fe" : "#fffaf0");
-    this.sun.intensity = area.aurora ? 1.85 : 2.35;
+    this.sun.intensity = area.aurora ? 0.95 : 1.25;
+    this.ambient.intensity = area.aurora ? 0.65 : 0.72;
     this.rim.color.set(area.aurora ? "#34d399" : "#7dd3fc");
-    this.rim.intensity = 1.4;
+    this.rim.intensity = 0.45;
     const scroll = (object: THREE.Object3D, x: number) => this.scrolling.push({ object, x });
 
     kit.box(scenery, [140, 2, 26], "#f8fafc", [0, -1, -10], { rough: 0.45 }).castShadow = false;
@@ -56,7 +57,7 @@ export class PenguinStage extends Stage<PenguinTrek> {
     const sun = kit.ball(scenery, 2.2, area.sun, [15, 12, -50], { glow: 1, smooth: true });
     sun.castShadow = false;
     (sun.material as THREE.MeshStandardMaterial).fog = false;
-    kit.halo(scenery, 4.8, area.sun, [15, 12, -50.5], 0.16);
+    kit.halo(scenery, 4.2, area.sun, [15, 12, -50.5], 0.06);
 
     // Glistening crystal ice lanterns marking the expedition path
     for (let i = 0; i < 12; i++) {
@@ -354,7 +355,7 @@ export class PenguinStage extends Stage<PenguinTrek> {
     const squash = 1 - jumpArc * 0.08;
     pip.scale.set(1.1 * squash, 1.1 * stretch, 1.1 * squash);
     this.accentLight.color.set(engine.area.aurora ? "#34d399" : "#7dd3fc");
-    this.accentLight.intensity = 2.4 + (throwing > 0 ? 2.5 : 0);
+    this.accentLight.intensity = 0.6 + (throwing > 0 ? 0.85 : 0);
     this.accentLight.position.set(pip.position.x + 1.2, pip.position.y + 2.2, 2.8);
     const flap = jump > 0 || won ? 1.7 + Math.sin(clock * 24) * 0.4 : 0.35 + stride * 0.2;
     pip.getObjectByName("wingL")!.rotation.z = -flap;

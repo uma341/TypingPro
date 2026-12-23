@@ -28,8 +28,10 @@ export class BlasterStage extends Stage<WordBlaster> {
     this.camera.fov = 48;
     this.baseFov = 48;
     this.sun.position.set(-10, 18, 10);
+    this.sun.intensity = 1.35;
+    this.ambient.intensity = 0.65;
     this.rim.color.set("#38bdf8");
-    this.rim.intensity = 1.65;
+    this.rim.intensity = 0.62;
     Object.assign(this.sun.shadow.camera, { top: 24, bottom: -20 });
     for (let i = 0; i < 6; i++) {
       const laser = this.kit.box(this.scene, [0.16, 0.16, 1], i % 2 ? "#4ade80" : "#d9f99d", [0, 0, 0], { glow: 1 });
@@ -111,9 +113,9 @@ export class BlasterStage extends Stage<WordBlaster> {
       { species: "satellite", weight: 1.6, yRange: [-5.2, -2.0], zRange: [-24, -12], speed: 2.8, scale: 1.0 },
     ]);
 
-    // Volumetric glowing deep-space nebula clouds for atmospheric depth
-    kit.halo(scenery, [18, 9, 14], sector.planet, [-16, -9, -32], 0.11);
-    kit.halo(scenery, [15, 8, 12], sector.ring, [14, -10, -20], 0.09);
+    // Very subtle distant nebula color wash (clear deep space with zero haze)
+    kit.halo(scenery, [16, 8, 12], sector.planet, [-16, -9, -32], 0.045);
+    kit.halo(scenery, [14, 7, 10], sector.ring, [14, -10, -20], 0.04);
 
     // Subtle holographic horizon grid far below the flight deck
     const grid = new THREE.GridHelper(90, 26, sector.ring, sector.planet);
@@ -285,9 +287,9 @@ export class BlasterStage extends Stage<WordBlaster> {
       this.targetReticle.scale.setScalar(rScale);
     }
 
-    // Dynamic laser point light pulsing when firing
+    // Subtle laser accent light when firing (no overexposure)
     this.accentLight.color.set(engine.lasers.length > 0 ? "#4ade80" : "#38bdf8");
-    this.accentLight.intensity = engine.lasers.length > 0 ? 5.5 : 1.8;
+    this.accentLight.intensity = engine.lasers.length > 0 ? 1.8 : 0.45;
     this.accentLight.position.set(player.position.x, 1.5, player.position.z - 1.2);
 
     this.camera.position.set(x * 0.18 + Math.sin(clock * 0.2) * 0.45, 14, 9.5);

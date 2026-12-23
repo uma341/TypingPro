@@ -502,8 +502,8 @@ export class WildlifeDirector {
       kit.tube(g, 0.03, 0.03, 0.34, "#1e293b", [0, 0, 0]).rotation.x = Math.PI / 2;
       for (const s of [-1, 1]) {
         const wing = this.joint(g, s < 0 ? "wingL" : "wingR", [s * 0.03, 0, 0]);
-        kit.ball(wing, [0.34, 0.02, 0.26], c1, [s * 0.28, 0, 0.08], { glow: 0.7, shiny: true });
-        kit.ball(wing, [0.22, 0.02, 0.18], c2, [s * 0.22, 0, -0.14], { glow: 0.8, shiny: true });
+        kit.ball(wing, [0.34, 0.02, 0.26], c1, [s * 0.28, 0, 0.08], { glow: 0.22, shiny: true });
+        kit.ball(wing, [0.22, 0.02, 0.18], c2, [s * 0.22, 0, -0.14], { glow: 0.28, shiny: true });
       }
       return g;
     }
@@ -588,8 +588,8 @@ export class WildlifeDirector {
       kit.box(g, [1.5, 0.16, 0.85], "#38bdf8", [0, 0, -0.2], { shiny: true, metal: 0.5 });
       kit.ball(g, [0.24, 0.2, 0.45], "#7dd3fc", [0, 0.24, 0.65], { glow: 0.9, shiny: true });
       for (const s of [-1, 1]) {
-        kit.ball(g, [0.16, 0.16, 0.55], "#38bdf8", [s * 0.32, 0, -1.3], { glow: 1.3 });
-        kit.ball(g, 0.09, s < 0 ? "#4ade80" : "#fbbf24", [s * 0.78, 0.1, -0.2], { glow: 1.4 });
+        kit.ball(g, [0.16, 0.16, 0.55], "#38bdf8", [s * 0.32, 0, -1.3], { glow: 0.85 });
+        kit.ball(g, 0.09, s < 0 ? "#4ade80" : "#fbbf24", [s * 0.78, 0.1, -0.2], { glow: 0.9 });
       }
       return g;
     }
@@ -601,9 +601,9 @@ export class WildlifeDirector {
       kit.ball(disc, [0.58, 0.42, 0.58], "#38bdf8", [0, 0.24, 0], { shiny: true, clearcoat: 1, glow: 0.65, opacity: 0.85 });
       for (let i = 0; i < 6; i++) {
         const a = (i / 6) * Math.PI * 2;
-        kit.ball(disc, 0.1, i % 2 ? "#a855f7" : "#4ade80", [Math.cos(a) * 1.24, -0.02, Math.sin(a) * 1.24], { glow: 1.4 });
+        kit.ball(disc, 0.1, i % 2 ? "#a855f7" : "#4ade80", [Math.cos(a) * 1.24, -0.02, Math.sin(a) * 1.24], { glow: 0.9 });
       }
-      const beam = kit.tube(g, 0.35, 1.25, 2.2, "#38bdf8", [0, -1.35, 0], { glow: 1.1, opacity: 0.28 }, 14);
+      const beam = kit.tube(g, 0.35, 1.25, 2.2, "#38bdf8", [0, -1.35, 0], { glow: 0.65, opacity: 0.16 }, 14);
       beam.castShadow = beam.receiveShadow = false;
       beam.name = "beam";
       beam.visible = false;

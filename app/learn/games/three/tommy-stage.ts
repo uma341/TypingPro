@@ -51,18 +51,18 @@ export class TommyStage extends Stage<TommyQ> {
   private buildScenery(yard: Yard, scenery: THREE.Group) {
     const { kit } = this;
     this.embers = [];
-    this.scene.fog = new THREE.Fog(yard.sky[yard.sky.length - 1], 26, 66);
+    this.scene.fog = new THREE.Fog(yard.sky[yard.sky.length - 1], 56, 155);
     this.sun.color.set(yard.night ? "#a5b4fc" : "#fff7e0");
-    this.sun.intensity = yard.night ? 1.7 : 2.5;
-    this.ambient.intensity = yard.night ? 1.5 : 1.9;
+    this.sun.intensity = yard.night ? 0.92 : 1.35;
+    this.ambient.intensity = yard.night ? 0.58 : 0.78;
     this.rim.color.set(yard.storm ? "#c084fc" : yard.night ? "#818cf8" : "#fde68a");
-    this.rim.intensity = yard.night ? 1.65 : 1.25;
+    this.rim.intensity = yard.night ? 0.62 : 0.45;
 
-    // Sun / Glowing Full Moon with eerie atmospheric halo
-    const orb = kit.ball(scenery, 2.5, yard.light, [11.5, 9.2, -34], { glow: 1, smooth: true });
+    // Sun / Full Moon with subtle halo (no glare)
+    const orb = kit.ball(scenery, 2.5, yard.light, [11.5, 9.2, -34], { glow: 0.8, smooth: true });
     orb.castShadow = false;
     (orb.material as THREE.MeshStandardMaterial).fog = false;
-    kit.halo(scenery, 5.8, yard.light, [11.5, 9.2, -34.5], yard.night ? 0.22 : 0.15);
+    kit.halo(scenery, 4.6, yard.light, [11.5, 9.2, -34.5], yard.night ? 0.08 : 0.05);
 
     // Floating twilight fireflies / eerie graveyard mist embers
     const emberCol = yard.storm ? "#c084fc" : yard.night ? "#bef264" : "#fef08a";
@@ -259,7 +259,7 @@ export class TommyStage extends Stage<TommyQ> {
       this.flash.scale.setScalar(0.75 + engine.muzzleFlash * 1.15);
     }
     this.accentLight.color.set(engine.muzzleFlash > 0 ? "#fde047" : "#a3e635");
-    this.accentLight.intensity = engine.muzzleFlash > 0 ? 7.5 : 1.6;
+    this.accentLight.intensity = engine.muzzleFlash > 0 ? 2.2 : 0.4;
     this.accentLight.position.set(tx + 1.2, 2.2, tz + 0.4);
 
     // Animate drifting eerie backyard embers / fireflies

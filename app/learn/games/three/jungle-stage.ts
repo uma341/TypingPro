@@ -42,30 +42,18 @@ export class JungleStage extends Stage<JungleJump> {
     this.drops = [];
     this.fireflies = [];
     this.birds = [];
-    this.scene.fog = new THREE.Fog(world.sky[1], 24, 62);
+    this.scene.fog = new THREE.Fog(world.sky[1], 60, 165);
     this.sun.color.set(world.night ? "#a5b4fc" : "#fff7e0");
-    this.sun.intensity = world.night ? 1.65 : 2.55;
-    this.ambient.intensity = world.night ? 1.45 : 1.75;
+    this.sun.intensity = world.night ? 0.95 : 1.45;
+    this.ambient.intensity = world.night ? 0.62 : 0.8;
     this.rim.color.set(world.volcano ? "#fb923c" : world.night ? "#38bdf8" : "#fef08a");
-    this.rim.intensity = world.night ? 1.35 : 1.15;
+    this.rim.intensity = world.night ? 0.55 : 0.42;
     this.water = this.waterGrid(scenery, world.water, 130, 46, [0, -4.8, -12]);
 
-    const sun = kit.ball(scenery, 2.4, world.light, [13, 9, -42], { glow: 1, smooth: true });
+    const sun = kit.ball(scenery, 2.4, world.light, [13, 9, -42], { glow: 0.75, smooth: true });
     sun.castShadow = false;
     (sun.material as THREE.MeshStandardMaterial).fog = false;
-    kit.halo(scenery, 5.2, world.light, [13, 9, -42.5], 0.16);
-
-    // Volumetric canopy sunbeams slicing gently across the jungle
-    if (!world.night) {
-      for (let i = 0; i < 4; i++) {
-        const shaft = kit.box(scenery, [1.5, 22, 0.2], world.light, [-10 + i * 7.5, 4.5, -14 - (i % 2) * 5], {
-          glow: 0.9,
-          opacity: 0.08,
-        });
-        shaft.rotation.z = -0.34;
-        shaft.castShadow = shaft.receiveShadow = false;
-      }
-    }
+    kit.halo(scenery, 4.4, world.light, [13, 9, -42.5], 0.06);
 
     // Swooping stylized tropical birds in the background sky
     if (!world.volcano) {
@@ -371,7 +359,7 @@ export class JungleStage extends Stage<JungleJump> {
     const squash = pose.hopping ? 1 - Math.sin(pose.hop * Math.PI) * 0.09 : 1;
     monkey.scale.set(1.12 * squash, 1.12 * stretch, 1.12 * squash);
     this.accentLight.color.set(world.volcano ? "#fb923c" : "#fef08a");
-    this.accentLight.intensity = 2.6 + Math.min(engine.combo, 20) * 0.08;
+    this.accentLight.intensity = 0.7 + Math.min(engine.combo, 20) * 0.02;
     this.accentLight.position.set(x, y + 2.2, 3.2);
     // Turned towards the next platform, and a somersault on the longer way up.
     monkey.rotation.y = pose.dance > 0 ? 0 : 0.75;
